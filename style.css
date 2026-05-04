@@ -1,0 +1,111 @@
+:root {
+    --primary-blue: #1a73e8;    /* Seção "O que é"  */
+    --success-green: #2e7d32;   /* Seção "Mobilidade"  */
+    --warning-orange: #f57c00;  /* Seção "Importância"  */
+    --info-purple: #6a1b9a;     /* Seção "Direitos"  */
+    --bg-light: #f0f2f5;
+    --text-dark: #2c3e50;
+}
+
+/* Configurações Gerais */
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho de Título */
+.header-title {
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-blue), var(--success-green));
+    color: white;
+    padding: 3rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Grid de Cartões (Layout do Cartaz)  */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border-top: 8px solid; /* Cor dinâmica via classes específicas */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-azul { border-top-color: var(--primary-blue); }
+.card-verde { border-top-color: var(--success-green); }
+.card-laranja { border-top-color: var(--warning-orange); }
+.card-roxo { border-top-color: var(--info-purple); }
+
+/* Seção da Tabela de Dados da Pesquisa [cite: 21] */
+.data-table-container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 15px;
+    text-align: left;
+    border-bottom: 2px solid #eee;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Estilização dos Números (Sim/Não/Às vezes) [cite: 21] */
+.val-sim { color: var(--success-green); font-weight: bold; }
+.val-nao { color: #d32f2f; font-weight: bold; }
+.val-talvez { color: #fbc02d; font-weight: bold; }
+
+/* Rodapé Acadêmico [cite: 51] */
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 600px) {
+    .header-title h1 { font-size: 1.5rem; }
+    .card { padding: 15px; }
+}
